@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Quest | Stage 3 Vocabulary</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div><span>YEAR 5 • NSW</span><h1>📖 Word Quest</h1><p>Vocabulary, morphology and sentence-building practice</p></div>
+  <div id="connectionStatus">Connecting…</div>
+</header>
+
+<main>
+<section id="studentView" class="panel">
+  <h2>Who is exploring words today?</h2><p>Choose your first name.</p>
+  <div id="studentGrid" class="student-grid"></div>
+</section>
+
+<section id="questView" class="hidden">
+  <div class="top-actions"><button id="changeStudent">← Change student</button><span id="studentBadge"></span></div>
+  <section class="word-hero">
+    <div><small>STAGE 3 WORD QUEST</small><div class="word-row"><h2 id="word"></h2><button id="speakWord">🔊</button></div>
+    <p><i id="phonetic"></i> • <b id="pos"></b></p><p id="definition"></p></div>
+    <div class="progress-box"><small>QUEST PROGRESS</small><b id="progressText">0 / 3</b><div class="bar"><div id="progressBar"></div></div></div>
+  </section>
+
+  <div class="module-grid">
+    <section class="module">
+      <div><small>MODULE 1</small><h3>Word Matcher</h3><p>Select exactly two synonyms and two antonyms.</p></div>
+      <div><b>Synonyms</b><div id="synonyms" class="options"></div></div>
+      <div><b>Antonyms</b><div id="antonyms" class="options"></div></div>
+      <div id="matchFeedback" class="feedback hidden"></div>
+      <button id="checkMatch" class="primary">Check matches</button>
+    </section>
+
+    <section class="module">
+      <div><small>MODULE 2</small><h3>Sentence Architect</h3>
+      <p>Write your own sentence that clearly shows the word’s meaning.</p></div>
+      <div class="example"><b>Model:</b> <span id="example"></span></div>
+      <div class="starter"><b>Optional starter:</b> <span id="starter"></span></div>
+      <textarea id="sentence" rows="6" placeholder="Write a complete sentence using today’s word..."></textarea>
+      <div class="checklist">
+        <span>✓ target word</span><span>✓ capital letter</span><span>✓ end punctuation</span><span>✓ at least 10 words</span><span>✓ context clue</span>
+      </div>
+      <div id="sentenceFeedback" class="feedback hidden"></div>
+      <button id="checkSentence" class="primary amber">Check my sentence</button>
+    </section>
+
+    <section class="module">
+      <div><small>MODULE 3</small><h3>Morphology Matrix</h3><p>Explore how the word is built.</p></div>
+      <div class="info"><small>WORD ORIGIN</small><p id="root"></p></div>
+      <div class="info"><small>MORPHEME CLUE</small><p id="morpheme"></p></div>
+      <label id="morphQuestion"></label><div id="morphOptions" class="options vertical"></div>
+      <div id="morphFeedback" class="feedback hidden"></div>
+      <button id="checkMorph" class="primary green">Check morphology</button>
+    </section>
+  </div>
+
+  <section class="finish">
+    <button id="finishQuest" disabled>🔒 Complete all three modules to save</button>
+    <p id="saveStatus"></p>
+  </section>
+</section>
+
+<section id="resultView" class="panel hidden result">
+  <div class="big-icon">🌟</div><h2>Word Quest saved!</h2><p id="resultMessage"></p>
+  <div id="resultStats" class="stats"></div>
+  <button id="anotherWord" class="primary">Try another word</button>
+</section>
+</main>
+<script src="words.js"></script><script src="app.js"></script>
+</body></html>
